@@ -1,6 +1,7 @@
-// ==========================================
-// CONFIGURACION DEL MAPA
-// ==========================================
+
+ // ==========================================
+ // CONFIGURACION DEL MAPA
+ // ==========================================
 
 var map = L.map('map', {
     center: [-12.216059, -76.941763],
@@ -21,38 +22,52 @@ var basemapOSM = L.tileLayer(
         maxZoom: 19
     }
 );
-var icono centros de salud = L.icon({
+
+// AGREGAR MAPA BASE
+basemapOSM.addTo(map);
+
+// ==========================================
+// ICONOS SVG
+// ==========================================
+
+// CENTROS DE SALUD
+var iconoCentrosDeSalud = L.icon({
     iconUrl: './svg/centros_de_salud.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
 
+// COLEGIOS
 var iconoColegios = L.icon({
     iconUrl: './svg/colegios.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
 
+// COMISARIAS
 var iconoComisarias = L.icon({
     iconUrl: './svg/comisarias.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
 
+// MERCADOS
 var iconoMercados = L.icon({
     iconUrl: './svg/mercados.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
 
-var iconoParques Industriales = L.icon({
-    iconUrl: './svg/Parques_industriales.svg',
+// PARQUES INDUSTRIALES
+var iconoParquesIndustriales = L.icon({
+    iconUrl: './svg/parques_industriales.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
 
-var iconoTransporte = L.icon({
-    iconUrl: './svg/transporte.svg',
+// TRANSPORTES
+var iconoTransportes = L.icon({
+    iconUrl: './svg/transportes.svg',
     iconSize: [20, 20],
     iconAnchor: [10, 10]
 });
@@ -71,7 +86,11 @@ function crearCapaPuntos(icono) {
     });
 }
 
-var centros_de_salud = crearCapaPuntos(iconoCentros_de_salud);
+// ==========================================
+// CAPAS GEOJSON
+// ==========================================
+
+var centros_de_salud = crearCapaPuntos(iconoCentrosDeSalud);
 
 var colegios = crearCapaPuntos(iconoColegios);
 
@@ -79,9 +98,9 @@ var comisarias = crearCapaPuntos(iconoComisarias);
 
 var mercados = crearCapaPuntos(iconoMercados);
 
-var parques_industriales = crearCapaPuntos(iconoParques_industriales);
+var parques_industriales = crearCapaPuntos(iconoParquesIndustriales);
 
-var transporte = crearCapaPuntos(iconoTransporte);
+var transportes = crearCapaPuntos(iconoTransportes);
 
 // ==========================================
 // CARGAR ARCHIVOS GEOJSON
@@ -94,10 +113,12 @@ function cargarGeoJSON(ruta, capa) {
             if (!response.ok) {
                 throw new Error('Error al cargar: ' + ruta);
             }
+
             return response.json();
         })
         .then(data => {
             capa.addData(data);
+
             console.log('Capa cargada correctamente:', ruta);
         })
         .catch(error => {
@@ -105,26 +126,29 @@ function cargarGeoJSON(ruta, capa) {
         });
 }
 
-// RUTAS DE LOS ARCHIVOS
+// ==========================================
+// RUTAS DE LOS ARCHIVOS GEOJSON
+// ==========================================
+
+cargarGeoJSON('./data/centros_de_salud.geojson', centros_de_salud);
+
 cargarGeoJSON('./data/colegios.geojson', colegios);
 
 cargarGeoJSON('./data/comisarias.geojson', comisarias);
 
-cargarGeoJSON('./data/hospitales.geojson', hospitales);
-
-cargarGeoJSON('./data/industrias.geojson', industrias);
-
 cargarGeoJSON('./data/mercados.geojson', mercados);
 
-cargarGeoJSON('./data/paraderodebuses.geojson', paraderodebuses);
+cargarGeoJSON('./data/parques_industriales.geojson', parques_industriales);
+
+cargarGeoJSON('./data/transportes.geojson', transportes);
 
 // ==========================================
 // CONTROL DE MAPAS BASE
 // ==========================================
 
 var baseMaps = {
-    "OSM": basemapOSM
-    };
+    "OpenStreetMap": basemapOSM
+};
 
 // ==========================================
 // CONTROL DE CAPAS TEMATICAS
@@ -135,10 +159,11 @@ var overlayMaps = {
     "Colegios": colegios,
     "Comisarias": comisarias,
     "Mercados": mercados,
-    "Parques Industriales": parques_industriales,
-    "Transporte": transportes
+    "Parques industriales": parques_industriales,
+    "Transportes": transportes
 };
 
+// AGREGAR CONTROL DE CAPAS
 L.control.layers(baseMaps, overlayMaps, {
     position: 'topright',
     collapsed: false
@@ -151,4 +176,3 @@ L.control.layers(baseMaps, overlayMaps, {
 L.control.scale({
     imperial: false
 }).addTo(map);
-
