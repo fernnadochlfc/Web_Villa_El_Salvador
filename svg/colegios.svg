@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <circle cx="32" cy="32" r="28" fill="#1D4ED8" stroke="#0F172A" stroke-width="2.5"/>
+  <!-- Birrete -->
+  <polygon points="32,14 12,24 32,34 52,24" fill="#FACC15" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M20 28 V36 C20 40 25 43 32 43 C39 43 44 40 44 36 V28" fill="#EAB308" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+  <line x1="50" y1="25" x2="50" y2="39" stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="50" cy="41" r="2.2" fill="#F8FAFC"/>
+  <!-- Libro base -->
+  <path d="M18 48 Q25 45 32 48 Q39 45 46 48" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

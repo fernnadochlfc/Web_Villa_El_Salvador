@@ -1,0 +1,11 @@
+{
+"type": "FeatureCollection",
+"name": "comisarias",
+"crs": { "type": "name", "properties": { "name": "urn:ogc:def:crs:OGC:1.3:CRS84" } },
+"features": [
+{ "type": "Feature", "properties": { "id_0": 1, "id": "way/318181467", "@id": "way/318181467", "addr:city": null, "amenity": "police", "building": "yes", "landuse": null, "name": "Comisaría PNP de la Familia Villa El Salvador", "source": null, "@geometry": "center" }, "geometry": { "type": "Point", "coordinates": [ -76.9384053, -12.2126584 ] } },
+{ "type": "Feature", "properties": { "id_0": 2, "id": "way/318961595", "@id": "way/318961595", "addr:city": null, "amenity": "police", "building": "yes", "landuse": null, "name": "Comisaría PNP Laderas de Villa", "source": null, "@geometry": "center" }, "geometry": { "type": "Point", "coordinates": [ -76.9576565, -12.1907049 ] } },
+{ "type": "Feature", "properties": { "id_0": 3, "id": "way/319723919", "@id": "way/319723919", "addr:city": null, "amenity": "police", "building": null, "landuse": "residential", "name": "Comisaría PNP Villa El Salvador", "source": "Reconocimiento cartográfico de campo 2016 por KG", "@geometry": "center" }, "geometry": { "type": "Point", "coordinates": [ -76.9379392, -12.2129603 ] } },
+{ "type": "Feature", "properties": { "id_0": 4, "id": "way/319726292", "@id": "way/319726292", "addr:city": "Villa El Salvador", "amenity": "police", "building": null, "landuse": "residential", "name": "Comisaría PNP Urbanización Pachacámac", "source": null, "@geometry": "center" }, "geometry": { "type": "Point", "coordinates": [ -76.9230434, -12.2300848 ] } }
+]
+}
