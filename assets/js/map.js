@@ -136,7 +136,7 @@ var overlayMaps = {
     "Comisarias": comisarias,
     "Mercados": mercados,
     "Parques Industriales": parques_industriales,
-    "Transporte": Transporte
+    "Transporte": transportes
 };
 
 L.control.layers(baseMaps, overlayMaps, {
@@ -151,3 +151,4 @@ L.control.layers(baseMaps, overlayMaps, {
 L.control.scale({
     imperial: false
 }).addTo(map);
+
